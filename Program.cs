@@ -4,7 +4,40 @@
     {
         static void Main()
         {
+            #region Exercise 1: Student Grade Manager
 
+            List<int> grades = new List<int>() { 85, 92, 78, 95, 88, 70, 100, 65 };
+            Console.WriteLine("Grades : " + string.Join(" ," , grades));
+            Console.WriteLine("Count  : " + grades.Count);
+            Console.WriteLine("First Grade : " + grades[0]);
+            Console.WriteLine("Last  Grade : " + grades[grades.Count - 1]);
+
+            grades.Sort();
+            Console.WriteLine("Grades After Sorting : " + string.Join(" ,", grades));
+
+            int result = grades.Find(x => x > 90);
+            Console.WriteLine("The first grade > 90 : " + result);
+
+            List<int> failingGrades = grades.FindAll(x => x < 75);
+            Console.WriteLine("Failing Grades : " + string.Join(" ,", failingGrades));
+
+            grades.RemoveAll(x => x < 75);
+            Console.WriteLine("Grades After removing : " + string.Join(" ,", grades));
+
+            bool isExist = grades.Contains(100);
+            Console.WriteLine("Is 100 Exist : " + isExist);
+
+            List<string> stringGrades = new List<string>();
+            foreach(int grade in grades)
+            {
+                stringGrades.Add($"Grade : {grade}");
+            }
+            Console.WriteLine("Grades in string : " + string.Join(" ,", stringGrades));
+
+
+
+
+            #endregion
         }
     }
 }
