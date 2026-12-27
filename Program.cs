@@ -73,44 +73,74 @@
             #endregion
 
             #region Exercise 3: Phone Book
-            Dictionary<string, string> contacts = new Dictionary<string, string>();
+            //Dictionary<string, string> contacts = new Dictionary<string, string>();
 
-            contacts.Add("Ahmed", "01011111111");
-            contacts.Add("Sara", "01022222222");
-            contacts.Add("Ali", "01033333333");
-            contacts.Add("Mona", "01044444444");
+            //contacts.Add("Ahmed", "01011111111");
+            //contacts.Add("Sara", "01022222222");
+            //contacts.Add("Ali", "01033333333");
+            //contacts.Add("Mona", "01044444444");
 
-            contacts["Omar"] = "01055555555";
+            //contacts["Omar"] = "01055555555";
 
-            try
-            {
-                contacts.Add("Ahmed", "01099999999");
-            }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine("Add Error: " + ex.Message);
-            }
+            //try
+            //{
+            //    contacts.Add("Ahmed", "01099999999");
+            //}
+            //catch (ArgumentException ex)
+            //{
+            //    Console.WriteLine("Add Error: " + ex.Message);
+            //}
 
-            bool added = contacts.TryAdd("Ahmed", "01088888888");
+            //bool added = contacts.TryAdd("Ahmed", "01088888888");
 
-            Console.WriteLine("TryAdd succeeded: " + added);
+            //Console.WriteLine("TryAdd succeeded: " + added);
 
-            if (contacts.ContainsKey("Khaled"))
-                Console.WriteLine("Contact found");
-            else
-                Console.WriteLine("Contact not found");
+            //if (contacts.ContainsKey("Khaled"))
+            //    Console.WriteLine("Contact found");
+            //else
+            //    Console.WriteLine("Contact not found");
 
-            string phone;
+            //string phone;
 
-            if (contacts.TryGetValue("Khaled", out phone))
-                Console.WriteLine($"Phone: {phone}");
-            else
-                Console.WriteLine("Not Found");
+            //if (contacts.TryGetValue("Khaled", out phone))
+            //    Console.WriteLine($"Phone: {phone}");
+            //else
+            //    Console.WriteLine("Not Found");
 
-            Console.WriteLine("All Names: " + string.Join(" ," , contacts.Keys));
-            Console.WriteLine("All Phone Numbers:"+ string.Join(" ,", contacts.Values));
+            //Console.WriteLine("All Names: " + string.Join(" ," , contacts.Keys));
+            //Console.WriteLine("All Phone Numbers:"+ string.Join(" ,", contacts.Values));
 
-            
+
+            #endregion
+
+            #region Exercise 4: Unique Email Validator
+            HashSet<string> emails =new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            emails.Add("ahmed@test.com");
+            emails.Add("AHMED@test.com");
+            emails.Add("sara@test.com");
+            emails.Add("Sara@Test.Com");
+
+            Console.WriteLine("Email Count: " + emails.Count);
+
+            HashSet<int> setA = new HashSet<int>(){1, 2, 3, 4, 5};
+            HashSet<int> setB = new HashSet<int>(){4, 5, 6, 7, 8};
+
+            HashSet<int> unionSet = new HashSet<int>(setA);
+            unionSet.UnionWith(setB);
+            Console.WriteLine("Union: " + string.Join(" ," + unionSet));
+
+            HashSet<int> intersectSet = new HashSet<int>(setA);
+            intersectSet.IntersectWith(setB);
+            Console.WriteLine("Intersection: " + string.Join(" ," + intersectSet));
+
+            HashSet<int> exceptSet = new HashSet<int>(setA);
+            exceptSet.ExceptWith(setB);
+            Console.WriteLine("Except: "  + string.Join(" ," + exceptSet));
+
+            HashSet<int> smallSet = new HashSet<int>(){1, 2};
+
+            Console.WriteLine("Is {1,2} a subset of Set A? " + smallSet.IsSubsetOf(setA));
             #endregion
         }
 
