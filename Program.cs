@@ -114,33 +114,61 @@
             #endregion
 
             #region Exercise 4: Unique Email Validator
-            HashSet<string> emails =new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            //HashSet<string> emails =new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            emails.Add("ahmed@test.com");
-            emails.Add("AHMED@test.com");
-            emails.Add("sara@test.com");
-            emails.Add("Sara@Test.Com");
+            //emails.Add("ahmed@test.com");
+            //emails.Add("AHMED@test.com");
+            //emails.Add("sara@test.com");
+            //emails.Add("Sara@Test.Com");
 
-            Console.WriteLine("Email Count: " + emails.Count);
+            //Console.WriteLine("Email Count: " + emails.Count);
 
-            HashSet<int> setA = new HashSet<int>(){1, 2, 3, 4, 5};
-            HashSet<int> setB = new HashSet<int>(){4, 5, 6, 7, 8};
+            //HashSet<int> setA = new HashSet<int>(){1, 2, 3, 4, 5};
+            //HashSet<int> setB = new HashSet<int>(){4, 5, 6, 7, 8};
 
-            HashSet<int> unionSet = new HashSet<int>(setA);
-            unionSet.UnionWith(setB);
-            Console.WriteLine("Union: " + string.Join(" ," + unionSet));
+            //HashSet<int> unionSet = new HashSet<int>(setA);
+            //unionSet.UnionWith(setB);
+            //Console.WriteLine("Union: " + string.Join(" ," + unionSet));
 
-            HashSet<int> intersectSet = new HashSet<int>(setA);
-            intersectSet.IntersectWith(setB);
-            Console.WriteLine("Intersection: " + string.Join(" ," + intersectSet));
+            //HashSet<int> intersectSet = new HashSet<int>(setA);
+            //intersectSet.IntersectWith(setB);
+            //Console.WriteLine("Intersection: " + string.Join(" ," + intersectSet));
 
-            HashSet<int> exceptSet = new HashSet<int>(setA);
-            exceptSet.ExceptWith(setB);
-            Console.WriteLine("Except: "  + string.Join(" ," + exceptSet));
+            //HashSet<int> exceptSet = new HashSet<int>(setA);
+            //exceptSet.ExceptWith(setB);
+            //Console.WriteLine("Except: "  + string.Join(" ," + exceptSet));
 
-            HashSet<int> smallSet = new HashSet<int>(){1, 2};
+            //HashSet<int> smallSet = new HashSet<int>(){1, 2};
 
-            Console.WriteLine("Is {1,2} a subset of Set A? " + smallSet.IsSubsetOf(setA));
+            //Console.WriteLine("Is {1,2} a subset of Set A? " + smallSet.IsSubsetOf(setA));
+            #endregion
+
+            #region Exercise 5: Print Queue Simulator
+            Queue<string> documents = new Queue<string>();
+            documents.Enqueue("Report.pdf");
+            documents.Enqueue("Invoice.pdf");
+            documents.Enqueue("Letter.docx");
+            documents.Enqueue("Resume.pdf");
+            documents.Enqueue("Photo.jpg");
+
+            Console.WriteLine("Documents : ");
+            foreach (string document in documents)
+            {
+                Console.WriteLine(document);
+            }
+            Console.WriteLine($"Count : {documents.Count}");
+            Console.WriteLine($"Next Document is {documents.Peek()}");
+
+            foreach (string document in documents)
+            {
+                documents.Dequeue();
+                Console.WriteLine($"Printing {document}");
+            }
+            bool result = documents.TryDequeue(out string next);
+            if (result)
+                Console.WriteLine(next);
+            else
+                Console.WriteLine("Is Empty");
             #endregion
         }
 
