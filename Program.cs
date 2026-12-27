@@ -144,32 +144,56 @@
             #endregion
 
             #region Exercise 5: Print Queue Simulator
-            Queue<string> documents = new Queue<string>();
-            documents.Enqueue("Report.pdf");
-            documents.Enqueue("Invoice.pdf");
-            documents.Enqueue("Letter.docx");
-            documents.Enqueue("Resume.pdf");
-            documents.Enqueue("Photo.jpg");
+            //Queue<string> documents = new Queue<string>();
+            //documents.Enqueue("Report.pdf");
+            //documents.Enqueue("Invoice.pdf");
+            //documents.Enqueue("Letter.docx");
+            //documents.Enqueue("Resume.pdf");
+            //documents.Enqueue("Photo.jpg");
 
-            Console.WriteLine("Documents : ");
-            foreach (string document in documents)
-            {
-                Console.WriteLine(document);
-            }
-            Console.WriteLine($"Count : {documents.Count}");
-            Console.WriteLine($"Next Document is {documents.Peek()}");
+            //Console.WriteLine("Documents : ");
+            //foreach (string document in documents)
+            //{
+            //    Console.WriteLine(document);
+            //}
+            //Console.WriteLine($"Count : {documents.Count}");
+            //Console.WriteLine($"Next Document is {documents.Peek()}");
 
-            foreach (string document in documents)
+            //foreach (string document in documents)
+            //{
+            //    documents.Dequeue();
+            //    Console.WriteLine($"Printing {document}");
+            //}
+            //bool result = documents.TryDequeue(out string next);
+            //if (result)
+            //    Console.WriteLine(next);
+            //else
+            //    Console.WriteLine("Is Empty");
+            #endregion
+
+            #region  Exercise 6: Browser History (Undo)
+            Stack<string> history = new Stack<string>();
+            history.Push("google.com");
+            history.Push("github.com");
+            history.Push("stackoverflow.com");
+            history.Push("youtube.com");
+            history.Push("claude.ai");
+
+            Console.WriteLine($"Current Page : {history.Peek()}");
+            for (int i = 0; i < 3; i++)
             {
-                documents.Dequeue();
-                Console.WriteLine($"Printing {document}");
+                string n = history.Pop();
+                Console.WriteLine($"Page : {n}");
             }
-            bool result = documents.TryDequeue(out string next);
+            Console.WriteLine($"Current Page : {history.Peek()}");
+            bool result = history.TryPop(out string next);
             if (result)
                 Console.WriteLine(next);
             else
                 Console.WriteLine("Is Empty");
-            #endregion
+
+
+            #endregion 
         }
 
     }
